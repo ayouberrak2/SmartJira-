@@ -1,0 +1,120 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# Data files (raw, interim, processed)
+data/raw/*
+data/interim/*
+data/processed/sft/*
+data/processed/rag/*
+data/processed/ml/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/sft/.gitkeep
+!data/processed/rag/.gitkeep
+!data/processed/ml/.gitkeep
+*.parquet
+*.feather
+*.arrow
+*.h5
+*.hdf5
+
+# Model artifacts, checkpoints & vector stores
+artifacts/adapters/*
+artifacts/ml_models/*
+artifacts/preprocessors/*
+!artifacts/adapters/.gitkeep
+!artifacts/ml_models/.gitkeep
+!artifacts/preprocessors/.gitkeep
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+*.pkl
+*.joblib
+*.faiss
+chroma_db/
+wandb/
+mlruns/
+
+# Airflow
+airflow/logs/
+airflow/*.db
+airflow/*.pid
+airflow/airflow.cfg
+airflow/webserver_config.py
+
+# Testing & linting caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Frontend / Node.js
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+.next/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Logs
+*.log
+logs/
+
+# IDEs & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
