@@ -1,0 +1,11 @@
+{
+  "sft": {
+    "raw_records": 30040,
+    "duplicates_removed_by_key": 0,
+    "duplicate_input_hashes": 0,
+    "valid_records": 30040,
+    "invalid_records": 0,
+    "invalid_samples": [],
+    "domain_leakage": {}
+  }
+}
