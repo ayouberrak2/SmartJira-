@@ -1,0 +1,67 @@
+{
+  "sft": {
+    "total_projects": 30040,
+    "total_tasks": 295558,
+    "splits": {
+      "train": 21020,
+      "validation": 4510,
+      "test": 4510
+    },
+    "sources": {
+      "synthetic": 240,
+      "realistic_curated": 29800
+    },
+    "roles": {
+      "Product Owner": 30040,
+      "UI/UX Designer": 30040,
+      "Backend Developer": 94568,
+      "Frontend Developer": 59840,
+      "QA Engineer": 36011,
+      "DevOps Engineer": 30040,
+      "ML Engineer": 7432,
+      "Security Engineer": 7587
+    },
+    "complexity": {
+      "simple": 48067,
+      "medium": 224616,
+      "complex": 22875
+    },
+    "token_analysis": {
+      "method": "char_estimate(3.6 chars/tok)",
+      "max_seq_length": 4096,
+      "prompt_tokens": {
+        "count": 30040,
+        "min": 386,
+        "mean": 502.53,
+        "p50": 499,
+        "p95": 572,
+        "p99": 600,
+        "max": 642,
+        "exceeding_max_seq_length": 0,
+        "exceeding_pct": 0.0
+      },
+      "completion_tokens": {
+        "count": 30040,
+        "min": 1387,
+        "mean": 1816.52,
+        "p50": 1796,
+        "p95": 2205,
+        "p99": 2247,
+        "max": 2269,
+        "exceeding_max_seq_length": 0,
+        "exceeding_pct": 0.0
+      },
+      "total_tokens": {
+        "count": 30040,
+        "min": 1773,
+        "mean": 2319.05,
+        "p50": 2299,
+        "p95": 2757,
+        "p99": 2840,
+        "max": 2908,
+        "exceeding_max_seq_length": 0,
+        "exceeding_pct": 0.0
+      }
+    }
+  }
+}
