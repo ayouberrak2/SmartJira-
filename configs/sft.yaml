@@ -1,0 +1,78 @@
+sft:
+  input_file: data/raw/smartjira_sft.jsonl
+  interim_file: data/interim/sft_cleaned.jsonl
+  output_dir: data/processed/sft
+  reports_dir: data/reports
+
+  deduplication:
+    key: project_id
+    check_input_hash: true
+
+  validation:
+    require_valid_dag: true
+    require_capacity_feasible: true
+    require_requirement_coverage: true
+    drop_invalid: true
+
+  formatting:
+    format_type: trl_chat # prompt + completion message lists for Qwen / TRL
+    system_prompt: >-
+      You are SmartJira AI, an expert technical project planner.
+      Given project requirements, tech stack, and team constraints, produce a
+      valid, feasible JSON delivery plan with epics, tasks, dependencies, and sprints.
+    ensure_ascii: false
+
+  token_analysis:
+    max_seq_length: 4096
+    chars_per_token_estimate: 3.6
+    tokenizer_name: Qwen/Qwen3-14B # Hugging Face tokenizer name
+
+  model:
+    base_model_name: Qwen/Qwen3-14B
+    trust_remote_code: false
+    use_4bit: true
+    bnb_4bit_quant_type: nf4
+    bnb_4bit_compute_dtype: bfloat16
+    bnb_4bit_use_double_quant: true
+
+  lora:
+    r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    bias: none
+    task_type: CAUSAL_LM
+    target_modules:
+      - q_proj
+      - k_proj
+      - v_proj
+      - o_proj
+      - gate_proj
+      - up_proj
+      - down_proj
+
+  training:
+    adapter_output_dir: artifacts/adapters/smartjira-qwen3-14b-qlora
+    num_train_epochs: 2
+    per_device_train_batch_size: 2
+    per_device_eval_batch_size: 2
+    gradient_accumulation_steps: 8
+    learning_rate: 1.0e-4
+    lr_scheduler_type: cosine
+    warmup_ratio: 0.05
+    weight_decay: 0.01
+    max_seq_length: 4096
+    completion_only_loss: true
+    logging_steps: 25
+    eval_steps: 200
+    save_steps: 200
+    save_total_limit: 3
+    bf16: true
+    gradient_checkpointing: true
+    seed: 42
+
+  evaluation:
+    max_new_tokens: 2560
+    temperature: 0.0
+    do_sample: false
+    max_eval_samples: 100
+    report_path: data/reports/sft_eval.json
