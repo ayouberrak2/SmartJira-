@@ -1,0 +1,29 @@
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  reports_dir: data/reports
+
+raw_files:
+  sft: data/raw/smartjira_sft.jsonl
+  rag: data/raw/smartjira_rag.jsonl
+  ml: data/raw/historical_tasks.csv
+
+interim_files:
+  sft: data/interim/sft_cleaned.jsonl
+  rag: data/interim/rag_cleaned.jsonl
+  ml: data/interim/historical_cleaned.csv
+
+reports:
+  data_quality: data/reports/data_quality.json
+  statistics: data/reports/statistics.json
+
+splits:
+  train: train
+  validation: validation
+  test: test
+  ratios:
+    train: 0.70
+    validation: 0.15
+    test: 0.15
+  seed: 42
